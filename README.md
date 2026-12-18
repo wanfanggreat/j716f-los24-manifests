@@ -3,6 +3,52 @@
 Public manifest repository for reproducible checkouts of the LineageOS 24
 (Android 17) source tree used by the TB-J716F development project.
 
+## R3 baseline (2026-12-18 build, frozen 2026-12-19) — current
+
+`manifests/los24-r3-20261218.xml` pins the exact 1,241 source revisions of the
+successfully built R3 artifact set (source manifest derived from candidate
+`los24-gapps-erofs-20261218.xml`; all project revisions are identical to that
+candidate). It keeps every project on a full 40-character commit SHA. Relative
+to the original candidate manifest, only fork project metadata is updated:
+each of the 14 self-maintained repositories has `upstream` and `dest-branch`
+pointing to its long-term branch.
+
+Long-term maintenance branches:
+
+| Project path | GitHub repository | Long-term branch |
+| --- | --- | --- |
+| `kernel/lenovo/sm8250` | `wanfanggreat/android_kernel_lenovo_sm8250` | `lineage-24` |
+| `device/lenovo/p11_pro_plus` | `wanfanggreat/android_device_lenovo_p11_pro_plus` | `lineage-24` |
+| `hardware/qcom-caf/bootctrl` | `wanfanggreat/android_hardware_qcom_bootctrl` | `lineage-24.0-caf` |
+| `hardware/qcom-caf/sm8250/display` | `wanfanggreat/android_hardware_qcom_display` | `j716f/lineage-24.0-caf-sm8250` |
+| `bionic` | `wanfanggreat/android_bionic` | `j716f/lineage-24.0` |
+| `build/make` | `wanfanggreat/android_build` | `j716f/lineage-24.0` |
+| `frameworks/av` | `wanfanggreat/android_frameworks_av` | `j716f/lineage-24.0` |
+| `frameworks/base` | `wanfanggreat/android_frameworks_base` | `j716f/lineage-24.0` |
+| `packages/modules/Bluetooth` | `wanfanggreat/android_packages_modules_Bluetooth` | `j716f/lineage-24.0` |
+| `packages/modules/Connectivity` | `wanfanggreat/android_packages_modules_Connectivity_j716f` | `j716f/lineage-24.0` |
+| `system/bpf` | `wanfanggreat/android_system_bpf_j716f` | `j716f/lineage-24.0` |
+| `system/libbase` | `wanfanggreat/android_system_libbase` | `j716f/lineage-24.0` |
+| `system/libhidl` | `wanfanggreat/android_system_libhidl` | `j716f/lineage-24.0` |
+| `vendor/lineage` | `wanfanggreat/android_vendor_lineage` | `j716f/lineage-24.0` |
+
+All 14 repositories carry annotated tag `los24-r3-20261218` at the exact
+commit pinned by this manifest. Build/verification boundary: the R3 build
+(`m bacon -j12`, incremental reuse of `out/`) and offline checks passed;
+the device first-boot verification covered `boot_b` with the R3 kernel on
+the existing `los24-gapps-fix-20261218` system, not a complete R3 OTA flash;
+functional acceptance and clean-build/fresh-sync verification remain pending.
+See the main TB-J716F repository for the full task record and evidence logs.
+
+SHA-256: `bcb7e4d1daf0ddf72e64d78c1215d2ab3c4431eb3b3228608ec91cb93f829fec`
+(1,241 projects, all full SHAs, no local paths/private remotes).
+
+```sh
+mkdir los24-r3 && cd los24-r3
+repo init -u https://github.com/wanfanggreat/j716f-los24-manifests.git           -m manifests/los24-r3-20261218.xml
+repo sync -c -j8
+```
+
 ## E21 production baseline (2026-11-05) — current
 
 `manifests/los24-production-e21-20261105.xml` pins the source state for the
